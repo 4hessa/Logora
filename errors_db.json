@@ -1,0 +1,902 @@
+[
+  {
+    "id": 1,
+    "error": "ModuleNotFoundError: No module named 'torch'",
+    "category": "Python",
+    "cause": "المكتبة غير مثبتة في البيئة الحالية",
+    "component": "بيئة Python",
+    "diagnosis": "تحقق من البيئة الافتراضية المفعلة بأمر: pip list",
+    "fix": "pip install torch"
+  },
+  {
+    "id": 2,
+    "error": "ModuleNotFoundError: No module named 'numpy'",
+    "category": "Python",
+    "cause": "مكتبة numpy غير مثبتة",
+    "component": "بيئة Python",
+    "diagnosis": "تحقق من البيئة الافتراضية بأمر: pip list | grep numpy",
+    "fix": "pip install numpy"
+  },
+  {
+    "id": 3,
+    "error": "ImportError: cannot import name 'Adam' from 'torch.optim'",
+    "category": "Python",
+    "cause": "إصدار المكتبة قديم أو الاسم خاطئ",
+    "component": "torch.optim",
+    "diagnosis": "تحقق من إصدار torch بأمر: torch.__version__",
+    "fix": "pip install --upgrade torch"
+  },
+  {
+    "id": 4,
+    "error": "SyntaxError: invalid syntax",
+    "category": "Python",
+    "cause": "خطأ في كتابة الكود مثل نسيان قوس أو نقطتين",
+    "component": "محلل Python",
+    "diagnosis": "انظر رقم السطر المحدد في رسالة الخطأ",
+    "fix": "راجع السطر المذكور وتحقق من الأقواس والنقطتين"
+  },
+  {
+    "id": 5,
+    "error": "IndentationError: expected an indented block",
+    "category": "Python",
+    "cause": "المسافة البادئة غير صحيحة بعد if أو def أو for",
+    "component": "محلل Python",
+    "diagnosis": "راجع المسافات البادئة في الكود",
+    "fix": "استخدم 4 مسافات أو tab بشكل موحد"
+  },
+  {
+    "id": 6,
+    "error": "NameError: name 'x' is not defined",
+    "category": "Python",
+    "cause": "استخدام متغير قبل تعريفه",
+    "component": "وقت تشغيل Python",
+    "diagnosis": "ابحث عن أول استخدام للمتغير في الكود",
+    "fix": "عرّف المتغير قبل استخدامه"
+  },
+  {
+    "id": 7,
+    "error": "TypeError: unsupported operand type(s) for +: 'int' and 'str'",
+    "category": "Python",
+    "cause": "محاولة جمع نوعين مختلفين من البيانات",
+    "component": "وقت تشغيل Python",
+    "diagnosis": "تحقق من أنواع المتغيرات بأمر: type(variable)",
+    "fix": "حوّل النوع: int(x) أو str(x)"
+  },
+  {
+    "id": 8,
+    "error": "ValueError: invalid literal for int() with base 10",
+    "category": "Python",
+    "cause": "محاولة تحويل نص غير رقمي إلى عدد صحيح",
+    "component": "وقت تشغيل Python",
+    "diagnosis": "اطبع قيمة المتغير قبل التحويل",
+    "fix": "تحقق من قيمة النص قبل تحويله"
+  },
+  {
+    "id": 9,
+    "error": "IndexError: list index out of range",
+    "category": "Python",
+    "cause": "الوصول لعنصر بمؤشر خارج نطاق القائمة",
+    "component": "وقت تشغيل Python",
+    "diagnosis": "اطبع len(list) وقارنه بالمؤشر المستخدم",
+    "fix": "تحقق من حجم القائمة قبل الوصول"
+  },
+  {
+    "id": 10,
+    "error": "KeyError: 'name'",
+    "category": "Python",
+    "cause": "الوصول لمفتاح غير موجود في القاموس",
+    "component": "وقت تشغيل Python",
+    "diagnosis": "اطبع dict.keys() للتحقق من المفاتيح الموجودة",
+    "fix": "استخدم dict.get('name') بدلاً من dict['name']"
+  },
+  {
+    "id": 11,
+    "error": "AttributeError: 'NoneType' object has no attribute 'split'",
+    "category": "Python",
+    "cause": "استدعاء دالة على متغير قيمته None",
+    "component": "وقت تشغيل Python",
+    "diagnosis": "تحقق من أن المتغير ليس None قبل استخدامه",
+    "fix": "أضف شرط: if variable is not None"
+  },
+  {
+    "id": 12,
+    "error": "ZeroDivisionError: division by zero",
+    "category": "Python",
+    "cause": "قسمة على صفر",
+    "component": "وقت تشغيل Python",
+    "diagnosis": "تحقق من قيمة المقسوم عليه",
+    "fix": "أضف شرط: if denominator != 0"
+  },
+  {
+    "id": 13,
+    "error": "FileNotFoundError: [Errno 2] No such file or directory",
+    "category": "Python",
+    "cause": "المسار المحدد للملف غير موجود",
+    "component": "نظام الملفات",
+    "diagnosis": "تحقق من المسار بأمر: os.path.exists(path)",
+    "fix": "تحقق من المسار الصحيح للملف"
+  },
+  {
+    "id": 14,
+    "error": "PermissionError: [Errno 13] Permission denied",
+    "category": "Python",
+    "cause": "لا توجد صلاحيات كافية لفتح الملف",
+    "component": "نظام الملفات",
+    "diagnosis": "تحقق من صلاحيات الملف بأمر: ls -la",
+    "fix": "sudo chmod 644 filename أو شغّل بصلاحيات أعلى"
+  },
+  {
+    "id": 15,
+    "error": "RecursionError: maximum recursion depth exceeded",
+    "category": "Python",
+    "cause": "دالة تستدعي نفسها بلا نهاية",
+    "component": "وقت تشغيل Python",
+    "diagnosis": "راجع شرط الإيقاف في الدالة العودية",
+    "fix": "أضف شرط إيقاف أو استخدم sys.setrecursionlimit()"
+  },
+  {
+    "id": 16,
+    "error": "StopIteration",
+    "category": "Python",
+    "cause": "استنفاد عناصر المكرر",
+    "component": "وقت تشغيل Python",
+    "diagnosis": "تحقق من منطق الحلقة",
+    "fix": "استخدم for loop بدلاً من next() المتكرر"
+  },
+  {
+    "id": 17,
+    "error": "UnicodeDecodeError: 'utf-8' codec can't decode byte",
+    "category": "Python",
+    "cause": "ترميز الملف لا يتطابق مع utf-8",
+    "component": "قارئ الملفات",
+    "diagnosis": "جرب قراءة الملف بترميز مختلف",
+    "fix": "open(file, encoding='latin-1') أو encoding='cp1256'"
+  },
+  {
+    "id": 18,
+    "error": "MemoryError",
+    "category": "Python",
+    "cause": "الذاكرة العشوائية ممتلئة",
+    "component": "نظام التشغيل",
+    "diagnosis": "راقب استخدام الذاكرة بأمر: top أو htop",
+    "fix": "قلل حجم البيانات المعالجة أو استخدم generators"
+  },
+  {
+    "id": 19,
+    "error": "TimeoutError",
+    "category": "Python",
+    "cause": "انتهت مهلة الاتصال أو العملية",
+    "component": "شبكة أو نظام",
+    "diagnosis": "تحقق من الاتصال بالشبكة",
+    "fix": "زد قيمة timeout أو تحقق من الاتصال"
+  },
+  {
+    "id": 20,
+    "error": "ConnectionError: HTTPSConnectionPool Max retries exceeded",
+    "category": "Python",
+    "cause": "فشل الاتصال بالخادم البعيد",
+    "component": "طبقة الشبكة",
+    "diagnosis": "تحقق من الاتصال بالإنترنت وصحة العنوان",
+    "fix": "تحقق من الاتصال وأعد المحاولة"
+  },
+  {
+    "id": 21,
+    "error": "AssertionError",
+    "category": "Python",
+    "cause": "فشل شرط assert في الكود",
+    "component": "وقت تشغيل Python",
+    "diagnosis": "راجع الشرط الذي فشل في السطر المحدد",
+    "fix": "تحقق من القيم المدخلة أو عدّل الشرط"
+  },
+  {
+    "id": 22,
+    "error": "NotImplementedError",
+    "category": "Python",
+    "cause": "استدعاء دالة لم يتم تنفيذها بعد",
+    "component": "وقت تشغيل Python",
+    "diagnosis": "ابحث عن تعريف الدالة في الكود",
+    "fix": "نفّذ الدالة أو استخدم فئة مختلفة"
+  },
+  {
+    "id": 23,
+    "error": "RuntimeError: CUDA error: out of memory",
+    "category": "Python",
+    "cause": "ذاكرة GPU ممتلئة",
+    "component": "CUDA / GPU",
+    "diagnosis": "تحقق من استخدام VRAM بأمر: nvidia-smi",
+    "fix": "قلل batch_size أو أضف torch.cuda.empty_cache()"
+  },
+  {
+    "id": 24,
+    "error": "RuntimeError: Expected all tensors to be on the same device",
+    "category": "Python",
+    "cause": "بعض tensors على CPU وأخرى على GPU",
+    "component": "PyTorch",
+    "diagnosis": "تحقق من .device لكل tensor",
+    "fix": "أضف .to(device) لجميع tensors"
+  },
+  {
+    "id": 25,
+    "error": "ValueError: operands could not be broadcast together with shapes",
+    "category": "Python",
+    "cause": "أبعاد المصفوفات غير متوافقة",
+    "component": "NumPy / PyTorch",
+    "diagnosis": "اطبع .shape لكل مصفوفة",
+    "fix": "استخدم .reshape() أو .unsqueeze() لتوحيد الأبعاد"
+  },
+  {
+    "id": 26,
+    "error": "OSError: [Errno 28] No space left on device",
+    "category": "Python",
+    "cause": "القرص الصلب ممتلئ",
+    "component": "نظام الملفات",
+    "diagnosis": "تحقق من المساحة بأمر: df -h",
+    "fix": "احذف ملفات غير ضرورية أو وسّع التخزين"
+  },
+  {
+    "id": 27,
+    "error": "subprocess.CalledProcessError: Command returned non-zero exit status 1",
+    "category": "Python",
+    "cause": "الأمر المنفَّذ فشل",
+    "component": "subprocess",
+    "diagnosis": "اطبع stderr للأمر المنفَّذ",
+    "fix": "راجع الأمر المنفَّذ وتأكد من صحته"
+  },
+  {
+    "id": 28,
+    "error": "json.JSONDecodeError: Expecting value",
+    "category": "Python",
+    "cause": "النص المُعطى ليس JSON صحيحاً",
+    "component": "مكتبة json",
+    "diagnosis": "اطبع النص قبل تحليله",
+    "fix": "تحقق من صحة تنسيق JSON"
+  },
+  {
+    "id": 29,
+    "error": "pandas.errors.EmptyDataError: No columns to parse from file",
+    "category": "Python",
+    "cause": "الملف المقروء فارغ",
+    "component": "pandas",
+    "diagnosis": "تحقق من محتوى الملف",
+    "fix": "تحقق من مسار الملف وتأكد أنه يحتوي بيانات"
+  },
+  {
+    "id": 30,
+    "error": "sklearn.exceptions.NotFittedError: This model is not fitted yet",
+    "category": "Python",
+    "cause": "استخدام النموذج قبل تدريبه",
+    "component": "scikit-learn",
+    "diagnosis": "تحقق من ترتيب استدعاء fit() و predict()",
+    "fix": "استدعي model.fit(X_train, y_train) قبل predict()"
+  },
+  {
+    "id": 31,
+    "error": "torch.nn.modules.module.ModuleAttributeError",
+    "category": "Python",
+    "cause": "الوصول لخاصية غير موجودة في النموذج",
+    "component": "PyTorch",
+    "diagnosis": "اطبع model.named_parameters() للتحقق",
+    "fix": "تحقق من اسم الطبقة في تعريف النموذج"
+  },
+  {
+    "id": 32,
+    "error": "OverflowError: math range error",
+    "category": "Python",
+    "cause": "الرقم الناتج كبير جداً خارج نطاق float",
+    "component": "وقت تشغيل Python",
+    "diagnosis": "تحقق من قيم المدخلات",
+    "fix": "استخدم numpy أو decimal للأرقام الكبيرة"
+  },
+  {
+    "id": 33,
+    "error": "StopAsyncIteration",
+    "category": "Python",
+    "cause": "استنفاد عناصر المكرر غير المتزامن",
+    "component": "async Python",
+    "diagnosis": "راجع منطق async generator",
+    "fix": "استخدم async for بدلاً من __anext__ المباشر"
+  },
+  {
+    "id": 34,
+    "error": "pickle.UnpicklingError: invalid load key",
+    "category": "Python",
+    "cause": "الملف تالف أو ليس ملف pickle صحيح",
+    "component": "مكتبة pickle",
+    "diagnosis": "تحقق من سلامة الملف",
+    "fix": "أعد حفظ الملف أو استخدم torch.save بدلاً من pickle"
+  },
+  {
+    "id": 35,
+    "error": "ImportError: DLL load failed while importing torch",
+    "category": "Python",
+    "cause": "مكتبات CUDA أو Visual C++ غير مثبتة على Windows",
+    "component": "Windows / CUDA",
+    "diagnosis": "تحقق من إصدار CUDA المثبت",
+    "fix": "ثبّت Visual C++ Redistributable وCUDA المناسب"
+  },
+  {
+    "id": 36,
+    "error": "RuntimeError: grad can be implicitly created only for scalar outputs",
+    "category": "Python",
+    "cause": "استدعاء backward() على tensor غير scalar",
+    "component": "PyTorch autograd",
+    "diagnosis": "تحقق من شكل tensor الخسارة",
+    "fix": "أضف .mean() أو .sum() قبل .backward()"
+  },
+  {
+    "id": 37,
+    "error": "RuntimeError: one of the variables needed for gradient computation has been modified by an inplace operation",
+    "category": "Python",
+    "cause": "تعديل tensor مباشرة أثناء حساب التدرج",
+    "component": "PyTorch autograd",
+    "diagnosis": "ابحث عن عمليات inplace مثل +=",
+    "fix": "استبدل العمليات inplace بعمليات عادية"
+  },
+  {
+    "id": 38,
+    "error": "CUDA error: device-side assert triggered",
+    "category": "Python",
+    "cause": "خطأ في قيم المدخلات مثل مؤشر خارج النطاق",
+    "component": "CUDA / PyTorch",
+    "diagnosis": "شغّل الكود على CPU لرؤية الخطأ التفصيلي",
+    "fix": "تحقق من قيم labels وتأكد أنها ضمن النطاق الصحيح"
+  },
+  {
+    "id": 39,
+    "error": "ValueError: Input contains NaN, infinity or a value too large",
+    "category": "Python",
+    "cause": "البيانات تحتوي قيماً غير صالحة",
+    "component": "scikit-learn / numpy",
+    "diagnosis": "استخدم np.isnan(X).any() للتحقق",
+    "fix": "نظّف البيانات بإزالة NaN أو استبدالها"
+  },
+  {
+    "id": 40,
+    "error": "BrokenPipeError: [Errno 32] Broken pipe",
+    "category": "Python",
+    "cause": "انقطع الاتصال بين عملية القراءة والكتابة",
+    "component": "نظام التشغيل",
+    "diagnosis": "تحقق من أن العملية المستقبِلة لا تزال تعمل",
+    "fix": "أضف معالجة للاستثناء أو تحقق من سلامة الأنابيب"
+  },
+  {
+    "id": 41,
+    "error": "bash: command not found",
+    "category": "Linux",
+    "cause": "الأمر غير موجود أو غير مثبت",
+    "component": "bash shell",
+    "diagnosis": "تحقق بأمر: which command_name",
+    "fix": "ثبّت الأداة: sudo apt install tool_name"
+  },
+  {
+    "id": 42,
+    "error": "Permission denied (publickey)",
+    "category": "Linux",
+    "cause": "مفتاح SSH غير موجود أو غير مضاف للخادم",
+    "component": "SSH",
+    "diagnosis": "تحقق من المفتاح بأمر: ls ~/.ssh/",
+    "fix": "أنشئ مفتاح: ssh-keygen ثم أضفه للخادم"
+  },
+  {
+    "id": 43,
+    "error": "No space left on device",
+    "category": "Linux",
+    "cause": "القرص الصلب ممتلئ",
+    "component": "نظام الملفات",
+    "diagnosis": "تحقق بأمر: df -h",
+    "fix": "احذف ملفات غير ضرورية: du -sh /* للتحديد"
+  },
+  {
+    "id": 44,
+    "error": "Cannot allocate memory",
+    "category": "Linux",
+    "cause": "الذاكرة العشوائية ممتلئة",
+    "component": "نظام التشغيل",
+    "diagnosis": "تحقق بأمر: free -h",
+    "fix": "أغلق تطبيقات غير ضرورية أو أضف swap"
+  },
+  {
+    "id": 45,
+    "error": "Too many open files",
+    "category": "Linux",
+    "cause": "تجاوز الحد الأقصى لعدد الملفات المفتوحة",
+    "component": "نظام التشغيل",
+    "diagnosis": "تحقق بأمر: ulimit -n",
+    "fix": "ulimit -n 65536 أو عدّل /etc/security/limits.conf"
+  },
+  {
+    "id": 46,
+    "error": "Connection refused",
+    "category": "Linux",
+    "cause": "الخدمة لا تعمل أو المنفذ مغلق",
+    "component": "شبكة",
+    "diagnosis": "تحقق بأمر: netstat -tulpn | grep PORT",
+    "fix": "شغّل الخدمة: sudo systemctl start service_name"
+  },
+  {
+    "id": 47,
+    "error": "Connection timed out",
+    "category": "Linux",
+    "cause": "الخادم البعيد لا يستجيب أو جدار الحماية يحجب",
+    "component": "شبكة",
+    "diagnosis": "جرب: ping hostname أو traceroute hostname",
+    "fix": "تحقق من جدار الحماية: sudo ufw status"
+  },
+  {
+    "id": 48,
+    "error": "Address already in use",
+    "category": "Linux",
+    "cause": "المنفذ المطلوب مشغول بعملية أخرى",
+    "component": "شبكة",
+    "diagnosis": "تحقق بأمر: lsof -i :PORT",
+    "fix": "أوقف العملية: kill -9 PID أو استخدم منفذاً آخر"
+  },
+  {
+    "id": 49,
+    "error": "Operation not permitted",
+    "category": "Linux",
+    "cause": "الأمر يتطلب صلاحيات root",
+    "component": "نظام التشغيل",
+    "diagnosis": "تحقق من مستخدمك بأمر: whoami",
+    "fix": "أضف sudo قبل الأمر"
+  },
+  {
+    "id": 50,
+    "error": "Segmentation fault (core dumped)",
+    "category": "Linux",
+    "cause": "البرنامج حاول الوصول لذاكرة غير مخصصة له",
+    "component": "نظام التشغيل",
+    "diagnosis": "شغّل بـ gdb للتحليل التفصيلي",
+    "fix": "راجع الكود للتأكد من حدود المصفوفات والمؤشرات"
+  },
+  {
+    "id": 51,
+    "error": "bash: ./script.sh: Permission denied",
+    "category": "Linux",
+    "cause": "السكريبت لا يملك صلاحية التنفيذ",
+    "component": "نظام الملفات",
+    "diagnosis": "تحقق بأمر: ls -la script.sh",
+    "fix": "chmod +x script.sh"
+  },
+  {
+    "id": 52,
+    "error": "E: Unable to locate package",
+    "category": "Linux",
+    "cause": "الحزمة غير موجودة في مصادر apt",
+    "component": "apt",
+    "diagnosis": "تحقق من اسم الحزمة",
+    "fix": "sudo apt update ثم أعد المحاولة"
+  },
+  {
+    "id": 53,
+    "error": "dpkg: error processing package",
+    "category": "Linux",
+    "cause": "تثبيت حزمة فشل أو تالفة",
+    "component": "dpkg",
+    "diagnosis": "تحقق من سجل الأخطاء",
+    "fix": "sudo dpkg --configure -a ثم sudo apt -f install"
+  },
+  {
+    "id": 54,
+    "error": "kill: No such process",
+    "category": "Linux",
+    "cause": "رقم العملية غير موجود أو انتهت مسبقاً",
+    "component": "bash",
+    "diagnosis": "تحقق بأمر: ps aux | grep process_name",
+    "fix": "تأكد من رقم العملية الصحيح"
+  },
+  {
+    "id": 55,
+    "error": "mount: wrong fs type, bad option, bad superblock",
+    "category": "Linux",
+    "cause": "نوع نظام الملفات غير صحيح أو القرص تالف",
+    "component": "نظام الملفات",
+    "diagnosis": "جرب: sudo file -s /dev/sdX",
+    "fix": "حدد نوع الـ filesystem الصحيح في أمر mount"
+  },
+  {
+    "id": 56,
+    "error": "WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED",
+    "category": "Linux",
+    "cause": "مفتاح الخادم البعيد تغيّر",
+    "component": "SSH",
+    "diagnosis": "قد يكون تحديثاً عادياً أو هجوم MITM",
+    "fix": "ssh-keygen -R hostname لإزالة المفتاح القديم"
+  },
+  {
+    "id": 57,
+    "error": "sudo: command not found",
+    "category": "Linux",
+    "cause": "أداة sudo غير مثبتة أو المستخدم ليس في sudoers",
+    "component": "نظام التشغيل",
+    "diagnosis": "تحقق بأمر: groups username",
+    "fix": "أضف المستخدم لـ sudo: usermod -aG sudo username"
+  },
+  {
+    "id": 58,
+    "error": "Disk quota exceeded",
+    "category": "Linux",
+    "cause": "تجاوز حصة المستخدم من مساحة القرص",
+    "component": "نظام الملفات",
+    "diagnosis": "تحقق بأمر: quota -u username",
+    "fix": "احذف ملفات أو اطلب زيادة الحصة من المسؤول"
+  },
+  {
+    "id": 59,
+    "error": "systemctl: Failed to start service",
+    "category": "Linux",
+    "cause": "الخدمة فشلت في البدء لسبب ما",
+    "component": "systemd",
+    "diagnosis": "تحقق بأمر: journalctl -u service_name -n 50",
+    "fix": "راجع ملف إعدادات الخدمة وسجل الأخطاء"
+  },
+  {
+    "id": 60,
+    "error": "grep: command not found",
+    "category": "Linux",
+    "cause": "أداة grep غير مثبتة في الحاوية أو النظام",
+    "component": "bash",
+    "diagnosis": "تحقق بأمر: which grep",
+    "fix": "sudo apt install grep"
+  },
+  {
+    "id": 61,
+    "error": "curl: (6) Could not resolve host",
+    "category": "Linux",
+    "cause": "فشل تحليل اسم النطاق DNS",
+    "component": "شبكة / DNS",
+    "diagnosis": "جرب: nslookup hostname",
+    "fix": "تحقق من /etc/resolv.conf وإعدادات DNS"
+  },
+  {
+    "id": 62,
+    "error": "tar: Error is not recoverable: exiting now",
+    "category": "Linux",
+    "cause": "ملف tar تالف أو غير مكتمل",
+    "component": "tar",
+    "diagnosis": "تحقق من سلامة الملف بأمر: md5sum file.tar",
+    "fix": "أعد تنزيل الملف"
+  },
+  {
+    "id": 63,
+    "error": "ln: failed to create symbolic link: File exists",
+    "category": "Linux",
+    "cause": "الرابط الرمزي موجود مسبقاً",
+    "component": "نظام الملفات",
+    "diagnosis": "تحقق بأمر: ls -la link_name",
+    "fix": "احذف الرابط القديم: rm link_name ثم أعد إنشاءه"
+  },
+  {
+    "id": 64,
+    "error": "bash: syntax error near unexpected token",
+    "category": "Linux",
+    "cause": "خطأ نحوي في سكريبت bash",
+    "component": "bash",
+    "diagnosis": "راجع السطر المحدد في رسالة الخطأ",
+    "fix": "تحقق من الأقواس والاقتباسات في السكريبت"
+  },
+  {
+    "id": 65,
+    "error": "cron: can't open or create /var/run/crond.pid",
+    "category": "Linux",
+    "cause": "صلاحيات مجلد /var/run غير صحيحة",
+    "component": "cron",
+    "diagnosis": "تحقق بأمر: ls -la /var/run/",
+    "fix": "sudo chmod 755 /var/run"
+  },
+  {
+    "id": 66,
+    "error": "CUDA out of memory",
+    "category": "CUDA",
+    "cause": "ذاكرة GPU غير كافية للبيانات المطلوبة",
+    "component": "GPU",
+    "diagnosis": "تحقق بأمر: nvidia-smi",
+    "fix": "قلل batch_size أو استخدم gradient_checkpointing"
+  },
+  {
+    "id": 67,
+    "error": "CUDA error: no kernel image is available for execution on the device",
+    "category": "CUDA",
+    "cause": "إصدار CUDA لا يتوافق مع الـ GPU",
+    "component": "CUDA",
+    "diagnosis": "تحقق من إصدار CUDA: nvcc --version",
+    "fix": "ثبّت إصدار PyTorch المناسب لإصدار CUDA لديك"
+  },
+  {
+    "id": 68,
+    "error": "RuntimeError: CUDA error: invalid device ordinal",
+    "category": "CUDA",
+    "cause": "رقم GPU المحدد غير موجود",
+    "component": "CUDA",
+    "diagnosis": "تحقق من عدد GPUs: torch.cuda.device_count()",
+    "fix": "استخدم device='cuda:0' بدلاً من رقم أعلى"
+  },
+  {
+    "id": 69,
+    "error": "nvidia-smi: command not found",
+    "category": "CUDA",
+    "cause": "تعريفات NVIDIA غير مثبتة",
+    "component": "NVIDIA Driver",
+    "diagnosis": "تحقق بأمر: lspci | grep NVIDIA",
+    "fix": "ثبّت تعريفات NVIDIA: sudo apt install nvidia-driver-XXX"
+  },
+  {
+    "id": 70,
+    "error": "CUDA error: CUBLAS_STATUS_NOT_INITIALIZED",
+    "category": "CUDA",
+    "cause": "فشل تهيئة مكتبة cuBLAS",
+    "component": "CUDA / cuBLAS",
+    "diagnosis": "تحقق من ذاكرة GPU",
+    "fix": "أعد تشغيل البرنامج أو قلل حجم النموذج"
+  },
+  {
+    "id": 71,
+    "error": "torch.cuda.is_available() returns False",
+    "category": "CUDA",
+    "cause": "PyTorch لا يرى GPU أو التعريفات غير صحيحة",
+    "component": "PyTorch / CUDA",
+    "diagnosis": "تحقق من إصدار PyTorch المثبت",
+    "fix": "ثبّت PyTorch مع دعم CUDA: pip install torch --index-url https://download.pytorch.org/whl/cu118"
+  },
+  {
+    "id": 72,
+    "error": "CUDA error: an illegal memory access was encountered",
+    "category": "CUDA",
+    "cause": "الوصول لذاكرة GPU خارج النطاق المسموح",
+    "component": "CUDA",
+    "diagnosis": "شغّل مع CUDA_LAUNCH_BLOCKING=1",
+    "fix": "راجع حدود المصفوفات وأبعاد tensors"
+  },
+  {
+    "id": 73,
+    "error": "NCCL error: unhandled system error",
+    "category": "CUDA",
+    "cause": "خطأ في الاتصال بين GPUs متعددة",
+    "component": "NCCL",
+    "diagnosis": "تحقق من إعدادات الشبكة بين GPUs",
+    "fix": "تحقق من متغير NCCL_P2P_DISABLE"
+  },
+  {
+    "id": 74,
+    "error": "RuntimeError: CUDA error: device-side assert triggered",
+    "category": "CUDA",
+    "cause": "قيم خارج النطاق مثل labels سالبة",
+    "component": "CUDA / PyTorch",
+    "diagnosis": "شغّل على CPU للحصول على رسالة أوضح",
+    "fix": "تحقق من قيم labels وأنها ضمن [0, num_classes-1]"
+  },
+  {
+    "id": 75,
+    "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate",
+    "category": "CUDA",
+    "cause": "طلب تخصيص ذاكرة أكبر من المتاح في GPU",
+    "component": "GPU",
+    "diagnosis": "اطبع torch.cuda.memory_summary()",
+    "fix": "أضف torch.cuda.empty_cache() وقلل batch_size"
+  },
+  {
+    "id": 76,
+    "error": "fatal: not a git repository",
+    "category": "Git",
+    "cause": "المجلد الحالي ليس مستودع git",
+    "component": "Git",
+    "diagnosis": "تحقق بأمر: ls -la | grep .git",
+    "fix": "git init أو انتقل للمجلد الصحيح"
+  },
+  {
+    "id": 77,
+    "error": "CONFLICT (content): Merge conflict in file.py",
+    "category": "Git",
+    "cause": "تعارض في التغييرات بين فرعين",
+    "component": "Git",
+    "diagnosis": "افتح الملف وابحث عن <<<<<<",
+    "fix": "عدّل الملف يدوياً ثم git add وgit commit"
+  },
+  {
+    "id": 78,
+    "error": "error: failed to push some refs to origin",
+    "category": "Git",
+    "cause": "الفرع البعيد يحتوي تغييرات لم تسحبها",
+    "component": "Git",
+    "diagnosis": "تحقق بأمر: git status",
+    "fix": "git pull --rebase origin main ثم git push"
+  },
+  {
+    "id": 79,
+    "error": "fatal: Authentication failed for 'https://github.com'",
+    "category": "Git",
+    "cause": "كلمة المرور أو التوكن منتهية الصلاحية",
+    "component": "Git / GitHub",
+    "diagnosis": "تحقق من بيانات الدخول",
+    "fix": "أنشئ Personal Access Token جديد من GitHub Settings"
+  },
+  {
+    "id": 80,
+    "error": "error: Your local changes would be overwritten by checkout",
+    "category": "Git",
+    "cause": "تغييرات غير محفوظة ستضيع عند التبديل",
+    "component": "Git",
+    "diagnosis": "تحقق بأمر: git status",
+    "fix": "git stash ثم git checkout branch_name"
+  },
+  {
+    "id": 81,
+    "error": "fatal: refusing to merge unrelated histories",
+    "category": "Git",
+    "cause": "محاولة دمج فرعين لا يشتركان في تاريخ مشترك",
+    "component": "Git",
+    "diagnosis": "تحقق من تاريخ الفرعين",
+    "fix": "git pull origin main --allow-unrelated-histories"
+  },
+  {
+    "id": 82,
+    "error": "error: pathspec 'branch' did not match any file(s) known to git",
+    "category": "Git",
+    "cause": "اسم الفرع غير موجود",
+    "component": "Git",
+    "diagnosis": "تحقق بأمر: git branch -a",
+    "fix": "git fetch origin ثم git checkout branch_name"
+  },
+  {
+    "id": 83,
+    "error": "fatal: unable to access: Could not resolve host: github.com",
+    "category": "Git",
+    "cause": "مشكلة في الاتصال بالإنترنت أو DNS",
+    "component": "شبكة",
+    "diagnosis": "جرب: ping github.com",
+    "fix": "تحقق من الاتصال بالإنترنت وإعدادات DNS"
+  },
+  {
+    "id": 84,
+    "error": "warning: LF will be replaced by CRLF",
+    "category": "Git",
+    "cause": "تعارض في نوع نهايات الأسطر بين Windows وLinux",
+    "component": "Git",
+    "diagnosis": "هذا تحذير وليس خطأ",
+    "fix": "git config --global core.autocrlf false"
+  },
+  {
+    "id": 85,
+    "error": "error: cannot lock ref 'refs/heads/main'",
+    "category": "Git",
+    "cause": "ملف lock موجود من عملية git سابقة فشلت",
+    "component": "Git",
+    "diagnosis": "تحقق بأمر: ls .git/refs/heads/",
+    "fix": "rm .git/refs/heads/main.lock"
+  },
+  {
+    "id": 86,
+    "error": "docker: Cannot connect to the Docker daemon",
+    "category": "Docker",
+    "cause": "خدمة Docker لا تعمل",
+    "component": "Docker",
+    "diagnosis": "تحقق بأمر: systemctl status docker",
+    "fix": "sudo systemctl start docker"
+  },
+  {
+    "id": 87,
+    "error": "Error response from daemon: pull access denied",
+    "category": "Docker",
+    "cause": "الصورة خاصة أو غير موجودة في السجل",
+    "component": "Docker",
+    "diagnosis": "تحقق من اسم الصورة",
+    "fix": "docker login ثم أعد المحاولة"
+  },
+  {
+    "id": 88,
+    "error": "Error: No such container",
+    "category": "Docker",
+    "cause": "الحاوية المطلوبة غير موجودة",
+    "component": "Docker",
+    "diagnosis": "تحقق بأمر: docker ps -a",
+    "fix": "أنشئ الحاوية أو تحقق من الاسم الصحيح"
+  },
+  {
+    "id": 89,
+    "error": "OCI runtime exec failed: executable file not found in $PATH",
+    "category": "Docker",
+    "cause": "الأمر المطلوب تشغيله غير موجود في الحاوية",
+    "component": "Docker",
+    "diagnosis": "تحقق من محتويات الحاوية",
+    "fix": "استخدم /bin/sh بدلاً من /bin/bash أو ثبّت الأداة"
+  },
+  {
+    "id": 90,
+    "error": "Bind for 0.0.0.0:8080 failed: port is already allocated",
+    "category": "Docker",
+    "cause": "المنفذ مستخدم من حاوية أو عملية أخرى",
+    "component": "Docker / شبكة",
+    "diagnosis": "تحقق بأمر: docker ps | grep 8080",
+    "fix": "أوقف الحاوية الأخرى أو غيّر المنفذ"
+  },
+  {
+    "id": 91,
+    "error": "network timeout: dial tcp: lookup registry-1.docker.io",
+    "category": "Docker",
+    "cause": "مشكلة في الاتصال بـ Docker Hub",
+    "component": "Docker / شبكة",
+    "diagnosis": "تحقق من الاتصال: ping registry-1.docker.io",
+    "fix": "تحقق من DNS أو استخدم mirror للسجل"
+  },
+  {
+    "id": 92,
+    "error": "ERROR: Service failed to build: COPY failed: file not found",
+    "category": "Docker",
+    "cause": "الملف المطلوب نسخه غير موجود في سياق البناء",
+    "component": "Dockerfile",
+    "diagnosis": "تحقق من مسار الملف نسبة لـ Dockerfile",
+    "fix": "تأكد من وجود الملف في نفس مجلد Dockerfile"
+  },
+  {
+    "id": 93,
+    "error": "pip: error: externally-managed-environment",
+    "category": "Python",
+    "cause": "Python محمي من التغييرات المباشرة في Ubuntu الجديد",
+    "component": "pip / Ubuntu",
+    "diagnosis": "هذا سلوك متعمد في Ubuntu 23+",
+    "fix": "استخدم بيئة افتراضية: python -m venv venv أو أضف --break-system-packages"
+  },
+  {
+    "id": 94,
+    "error": "SSL: CERTIFICATE_VERIFY_FAILED",
+    "category": "Python",
+    "cause": "شهادة SSL غير صالحة أو منتهية الصلاحية",
+    "component": "SSL / شبكة",
+    "diagnosis": "تحقق من تاريخ الشهادة",
+    "fix": "pip install certifi ثم حدّث الشهادات"
+  },
+  {
+    "id": 95,
+    "error": "ValueError: too many values to unpack (expected 2)",
+    "category": "Python",
+    "cause": "عدد القيم في الجانب الأيمن أكثر من المتغيرات في الأيسر",
+    "component": "وقت تشغيل Python",
+    "diagnosis": "اطبع قيمة المتغير قبل تفكيكه",
+    "fix": "تأكد من عدد القيم المُرجَعة"
+  },
+  {
+    "id": 96,
+    "error": "ModuleNotFoundError: No module named 'cv2'",
+    "category": "Python",
+    "cause": "مكتبة OpenCV غير مثبتة",
+    "component": "بيئة Python",
+    "diagnosis": "تحقق بأمر: pip list | grep opencv",
+    "fix": "pip install opencv-python"
+  },
+  {
+    "id": 97,
+    "error": "RuntimeError: DataLoader worker exited unexpectedly",
+    "category": "Python",
+    "cause": "خطأ في عملية تحميل البيانات",
+    "component": "PyTorch DataLoader",
+    "diagnosis": "شغّل مع num_workers=0 لرؤية الخطأ الحقيقي",
+    "fix": "تحقق من دالة __getitem__ في Dataset"
+  },
+  {
+    "id": 98,
+    "error": "torch.OutOfMemoryError: CUDA out of memory during forward pass",
+    "category": "CUDA",
+    "cause": "النموذج كبير جداً للـ VRAM المتاح",
+    "component": "GPU / PyTorch",
+    "diagnosis": "احسب حجم النموذج بأمر: sum(p.numel() for p in model.parameters())",
+    "fix": "استخدم mixed precision: torch.cuda.amp.autocast()"
+  },
+  {
+    "id": 99,
+    "error": "EnvironmentError: CUDA home not found",
+    "category": "CUDA",
+    "cause": "متغير CUDA_HOME غير معرّف",
+    "component": "CUDA",
+    "diagnosis": "تحقق بأمر: echo $CUDA_HOME",
+    "fix": "export CUDA_HOME=/usr/local/cuda"
+  },
+  {
+    "id": 100,
+    "error": "RuntimeError: Expected object of scalar type Long but got scalar type Float",
+    "category": "Python",
+    "cause": "نوع البيانات خاطئ للـ labels في PyTorch",
+    "component": "PyTorch",
+    "diagnosis": "اطبع labels.dtype",
+    "fix": "حوّل labels لـ Long: labels.long() أو labels.to(torch.long)"
+  }
+]
