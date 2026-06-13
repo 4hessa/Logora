@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🐒 Logora
 
 **محرك بحث متخصص للأخطاء التقنية يوفر التشخيص السريع والحلول الفعالة**
@@ -79,3 +80,7 @@ logora/
 ## المطورة
 
 **Hessa** — طالبة ذكاء اصطناعي
+=======
+# Logora
+محرك بحث متخصص للأخطاء التقنية يوفر التشخيص السريع والحلول الفعالة. A specialized search engine for technical errors that provides rapid diagnosis and effective solutions.
+>>>>>>> 0734a334e8e62ed2451ddb6edd73d15e2031b88e
